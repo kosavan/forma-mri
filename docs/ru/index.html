@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e17">
+  <meta name="referrer" content="no-referrer">
+  <title>Forma MRI — 3D-просмотр МРТ в DICOM и отчёт PDF для Codex</title>
+  <meta name="description" content="Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.">
+  <link rel="canonical" href="https://kosavan.github.io/forma-mri/ru/">
+  <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/">
+  <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/">
+  <meta property="og:title" content="Forma MRI — 3D-просмотр МРТ в DICOM и отчёт PDF для Codex">
+  <meta property="og:description" content="Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Forma MRI">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://kosavan.github.io/forma-mri/ru/">
+  <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Forma MRI — Учебная 3D-модель колена с костями и мягкими тканями">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Forma MRI",
+    "url": "https://kosavan.github.io/forma-mri/ru/",
+    "description": "Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.",
+    "inLanguage": "ru",
+    "codeRepository": "https://github.com/kosavan/forma-mri",
+    "programmingLanguage": [
+      "Python",
+      "JavaScript"
+    ],
+    "runtimePlatform": "Python 3.10+",
+    "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+    "keywords": [
+      "MRI",
+      "DICOM",
+      "Codex",
+      "3D",
+      "PDF",
+      "WebGL"
+    ]
+  }
+  </script>
+  <script src="../site.js" defer></script>
+</head>
+<body data-copied="Скопировано" data-failure="Выделите и скопируйте текст">
+  <a class="skip" href="#main">К основному содержимому</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <nav><a href="#preview">Пример</a><a href="#start">Установка</a><a href="#faq">Вопросы</a></nav>
+      <div class="actions">
+        <a class="language" href="../" lang="en" hreflang="en" aria-label="English" title="English"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+        <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Просмотр DICOM без интернета</p>
+          <h1>Ваше МРТ<br><span>в деталях</span></h1>
+          <p class="lead">Соберите из папки DICOM или ZIP-архива интерактивный 3D-просмотрщик и PDF со снимками. Forma работает на вашем компьютере через Codex или Python.</p>
+          <div class="cta">
+            <a class="button primary" href="../demo.html">Открыть демо <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button" href="../Forma-MRI.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg> Пример PDF</a>
+          </div>
+          <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>Только для ознакомления. Это не диагноз и не медицинская рекомендация.</strong> Точность не гарантируется. Обсудите снимки с врачом-рентгенологом.</p></aside>
+        </div>
+        <figure class="specimen">
+          <a class="stage" href="../demo.html" aria-label="Открыть демо">
+            <svg class="orbit" aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="currentColor">
+              <circle cx="300" cy="300" r="267" stroke-opacity=".35"/>
+              <circle cx="300" cy="300" r="251" stroke-dasharray="1 9.18" stroke-width="5"/>
+              <circle cx="300" cy="300" r="204" stroke-opacity=".65"/>
+              <circle cx="300" cy="300" r="147" stroke-dasharray="4 7"/>
+              <path d="M25 300h16m-8-8v16m526-8h16m-8-8v16M300 25v16m-8-8h16m-8 526v16m-8-8h16" stroke="#ada9f9"/>
+            </svg>
+            <img class="knee" src="../assets/knee.webp" alt="Учебная 3D-модель колена с костями и мягкими тканями" fetchpriority="high">
+            <span class="pointer upper" aria-hidden="true">Бедренная кость</span>
+            <span class="pointer lower" aria-hidden="true">Большеберцовая кость</span>
+          </a>
+          <figcaption><strong>Коленный сустав</strong><i></i>Ручная разметка</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="wrap section previews" id="preview" data-switch>
+      <div class="section-top">
+        <h2>Одно МРТ, три вида</h2>
+          <div class="selector" aria-label="Пример МРТ колена" role="tablist" hidden>
+            <button type="button" role="tab" id="gallery-tab-0" aria-controls="gallery-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Срезы МРТ</button>
+            <button type="button" role="tab" id="gallery-tab-1" aria-controls="gallery-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3.7 7 8.3-4.7L20.3 7v10L12 21.7 3.7 17ZM4 7l8 4.7L20 7m-8 4.7v10"/></svg>3D-модель</button>
+            <button type="button" role="tab" id="gallery-tab-2" aria-controls="gallery-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg>Отчёт PDF</button>
+          </div>
+      </div>
+      <figure class="preview" id="gallery-0" data-panel>
+        <a class="screen slices" href="../demo.html">
+          <img src="../assets/slices.webp" alt="Срез коленного сустава с выбором серии, настройками контраста и заметками" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">01 / 03</span> Коленный сустав</p>
+          <h3>Срезы МРТ</h3>
+          <p>Переключайтесь между тремя сериями МРТ колена. Настройте яркость и контраст, а затем откройте нужный срез прямо из заметки.</p>
+          <a class="inline" href="../demo.html">Посмотреть демо <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure class="preview" id="gallery-1" data-panel>
+        <a class="screen viewer" href="../demo.html">
+          <img src="../assets/viewer.webp" alt="Модель колена с подписями и списком анатомических слоёв в просмотрщике Forma" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">02 / 03</span> Коленный сустав</p>
+          <h3>3D-модель</h3>
+          <p>Вращайте колено и скрывайте отдельные слои. В примере кости размечены вручную, а мягкие ткани показаны схематично. При обычном импорте видна стопка срезов.</p>
+          <a class="inline" href="../demo.html">Покрутить модель <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure class="preview" id="gallery-2" data-panel>
+        <a class="screen report" href="../Forma-MRI.pdf">
+          <img src="../assets/report.webp" alt="Страницы иллюстрированного отчёта со снимками из разных серий МРТ колена" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">03 / 03</span> Коленный сустав</p>
+          <h3>Отчёт PDF</h3>
+          <p>Рассмотрите выбранные срезы и заметки на страницах для печати. Копия отчёта встроена в просмотрщик. Её можно сохранить даже без интернета.</p>
+          <a class="inline" href="../Forma-MRI.pdf">Открыть отчёт <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="setup" id="start">
+      <div class="wrap section split">
+        <div>
+          <h2>Запуск на компьютере</h2>
+          <p>Запустите конвертер на своём компьютере, чтобы получить index.html и Forma-MRI.pdf. Сайт показывает готовый пример МРТ колена и не принимает файлы.</p>
+          <a class="inline" href="https://github.com/kosavan/forma-mri#readme">Подробная инструкция <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <div data-switch>
+          <div class="selector" aria-label="Выберите способ запуска Forma" role="tablist" hidden>
+            <button type="button" role="tab" id="tools-tab-0" aria-controls="tools-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9Zm8 0v5m-2.5-2.5h5"/></svg>Скилл Codex</button>
+            <button type="button" role="tab" id="tools-tab-1" aria-controls="tools-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m8 0h8"/></svg>Python</button>
+          </div>
+          <div class="steps" id="tools-0" data-panel>
+            <h3 class="fallback">Скилл Codex</h3>
+
+              <section class="step">
+                <h3><span>01</span>Установите скилл</h3>
+                <p>Отправьте этот запрос в Codex. Установщик скачает скилл с GitHub.</p>
+                <div class="snippet">
+                  <pre><code>$skill-installer Установи Forma MRI из https://github.com/kosavan/forma-mri/tree/main/skills/forma-mri</code></pre>
+                  <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+
+              <section class="step">
+                <h3><span>02</span>Соберите просмотрщик и отчёт</h3>
+                <p>В следующем сообщении укажите вместо study.zip путь к архиву или папке со снимками.</p>
+                <div class="snippet">
+                  <pre><code>$forma-mri Собери из study.zip автономный HTML-просмотрщик и PDF со снимками на русском языке в ./private-study. Запусти Python локально. Не передавай снимки и метаданные в сеть.</code></pre>
+                  <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+          </div>
+          <div class="steps" id="tools-1" data-panel>
+            <h3 class="fallback">Python</h3>
+
+              <section class="step">
+                <h3><span>01</span>Подготовьте окружение</h3>
+                <p>Понадобятся Git и Python 3.10 или новее. Используйте отдельное виртуальное окружение.</p>
+                <div class="snippet cli">
+                  <pre><code>git clone https://github.com/kosavan/forma-mri.git
+python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre>
+                  <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+
+              <section class="step">
+                <h3><span>02</span>Создайте HTML и PDF</h3>
+                <p>Замените study.zip на путь к папке DICOM или ZIP-архиву. Для отчёта на английском уберите <code>--lang ru</code>.</p>
+                <div class="snippet cli">
+                  <pre><code>python forma-mri/skills/forma-mri/scripts/forma.py study.zip --out ./private-study --lang ru</code></pre>
+                  <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+          </div>
+          <aside class="notice privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><p>Конвертер на Python работает локально. Сервисы ИИ могут передавать запросы и вывод инструментов своим провайдерам. Для конфиденциальных исследований запускайте Python напрямую и храните оба файла в закрытой папке.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="faq">
+      <h2>Частые вопросы</h2>
+      <div>
+        <details>
+          <summary>Какие файлы МРТ можно открыть? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Укажите папку, ZIP или отдельный файл DICOM Part 10 одного исследования. Forma группирует однокадровые снимки МРТ в оттенках серого по сериям. Для многокадровых файлов Enhanced MR или неподдерживаемого сжатия запросите в клинике классические однокадровые файлы МРТ без сжатия.</p>
+        </details>
+        <details>
+          <summary>Моё исследование будет выглядеть как модель колена? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>По умолчанию Forma показывает стопку срезов. Данные о геометрии из DICOM помогают определить порядок срезов и пропорции снимков. Расстояния между срезами на 3D-схеме условны. В примере поверхности костей размечены вручную, а мягкие ткани показаны схематично. Автоматической сегментации нет. В инструкции описано, <a href="https://github.com/kosavan/forma-mri/blob/main/skills/forma-mri/references/study.md">как добавить проверенные контуры, 3D-поверхности или заметки к срезам</a>.</p>
+        </details>
+        <details>
+          <summary>Может ли Forma расшифровать МРТ или найти травму? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Нет. В PDF собраны выбранные изображения и заметки, если вы их добавили. В снимках, подписях и моделях возможны ошибки. Для интерпретации обратитесь к врачу с исходным исследованием.</p>
+        </details>
+        <details>
+          <summary>Для просмотра результата нужен интернет? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Откройте готовый HTML в современном браузере, а PDF в программе для чтения документов. Снимки, шрифты и элементы управления уже встроены. Для интерактивного просмотра в 3D нужен WebGL 2.</p>
+        </details>
+        <details>
+          <summary>Можно ли пересылать готовые файлы? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Оба файла содержат медицинскую информацию. Даже без заголовков DICOM человека могут выдать надписи на снимках, особенности анатомии и текст заметок. Перед отправкой проверьте каждый кадр и все заметки.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <a href="https://github.com/kosavan/forma-mri">Исходный код</a>
+      <a href="../Forma-MRI.pdf">Пример PDF</a>
+      <a href="#top" class="inline">Наверх <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

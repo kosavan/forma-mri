@@ -1,0 +1,10 @@
+{
+  "name": "forma-mri",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "lucide": "0.552.0",
+    "three": "0.180.0"
+  }
+}

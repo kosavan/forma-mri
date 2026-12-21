@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e17">
+  <meta name="referrer" content="no-referrer">
+  <title>Forma MRI — Offline 3D DICOM viewer and PDF reports for Codex</title>
+  <meta name="description" content="Convert an MRI DICOM folder or ZIP into a self-contained HTML viewer and illustrated PDF with a Codex skill or Python. Explore a knee MRI demo in your browser.">
+  <link rel="canonical" href="https://kosavan.github.io/forma-mri/">
+  <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/">
+  <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/">
+  <meta property="og:title" content="Forma MRI — Offline 3D DICOM viewer and PDF reports for Codex">
+  <meta property="og:description" content="Convert an MRI DICOM folder or ZIP into a self-contained HTML viewer and illustrated PDF with a Codex skill or Python. Explore a knee MRI demo in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Forma MRI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://kosavan.github.io/forma-mri/">
+  <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Forma MRI — Illustrative 3D knee with layered bones and soft tissues">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Forma MRI",
+    "url": "https://kosavan.github.io/forma-mri/",
+    "description": "Convert an MRI DICOM folder or ZIP into a self-contained HTML viewer and illustrated PDF with a Codex skill or Python. Explore a knee MRI demo in your browser.",
+    "inLanguage": "en",
+    "codeRepository": "https://github.com/kosavan/forma-mri",
+    "programmingLanguage": [
+      "Python",
+      "JavaScript"
+    ],
+    "runtimePlatform": "Python 3.10+",
+    "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+    "keywords": [
+      "MRI",
+      "DICOM",
+      "Codex",
+      "3D",
+      "PDF",
+      "WebGL"
+    ]
+  }
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body data-copied="Copied" data-failure="Select and copy the text">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Back to top"><img alt="" src="favicon.svg" width="38" height="38">Forma <span>MRI</span></a>
+      <nav><a href="#preview">Preview</a><a href="#start">Get started</a><a href="#faq">FAQ</a></nav>
+      <div class="actions">
+        <a class="language" href="ru/" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+        <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Offline DICOM viewer</p>
+          <h1>Your MRI,<br><span>slice by slice.</span></h1>
+          <p class="lead">Turn a DICOM folder or ZIP into an interactive 3D viewer and an illustrated PDF. Run Forma on your computer with Codex or Python.</p>
+          <div class="cta">
+            <a class="button primary" href="demo.html">Open demo <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button" href="Forma-MRI.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg> Sample PDF</a>
+          </div>
+          <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>For education only. This is not medical advice or a diagnosis.</strong> Accuracy is not guaranteed. Consult a radiologist.</p></aside>
+        </div>
+        <figure class="specimen">
+          <a class="stage" href="demo.html" aria-label="Open knee demo">
+            <svg class="orbit" aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="currentColor">
+              <circle cx="300" cy="300" r="267" stroke-opacity=".35"/>
+              <circle cx="300" cy="300" r="251" stroke-dasharray="1 9.18" stroke-width="5"/>
+              <circle cx="300" cy="300" r="204" stroke-opacity=".65"/>
+              <circle cx="300" cy="300" r="147" stroke-dasharray="4 7"/>
+              <path d="M25 300h16m-8-8v16m526-8h16m-8-8v16M300 25v16m-8-8h16m-8 526v16m-8-8h16" stroke="#ada9f9"/>
+            </svg>
+            <img class="knee" src="assets/knee.webp" alt="Illustrative 3D knee with layered bones and soft tissues" fetchpriority="high">
+            <span class="pointer upper" aria-hidden="true">Femur</span>
+            <span class="pointer lower" aria-hidden="true">Tibia</span>
+          </a>
+          <figcaption><strong>Knee anatomy</strong><i></i>Manually prepared 3D model</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="wrap section previews" id="preview" data-switch>
+      <div class="section-top">
+        <h2>One study, three views</h2>
+          <div class="selector" aria-label="Preview a knee MRI" role="tablist" hidden>
+            <button type="button" role="tab" id="gallery-tab-0" aria-controls="gallery-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>MRI slices</button>
+            <button type="button" role="tab" id="gallery-tab-1" aria-controls="gallery-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3.7 7 8.3-4.7L20.3 7v10L12 21.7 3.7 17ZM4 7l8 4.7L20 7m-8 4.7v10"/></svg>3D model</button>
+            <button type="button" role="tab" id="gallery-tab-2" aria-controls="gallery-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg>PDF report</button>
+          </div>
+      </div>
+      <figure class="preview" id="gallery-0" data-panel>
+        <a class="screen slices" href="demo.html">
+          <img src="assets/slices.webp" alt="Knee MRI slice in the Forma viewer with a series selector, contrast controls and notes" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">01 / 03</span> Knee anatomy</p>
+          <h3>MRI slices</h3>
+          <p>Switch between three series in the knee demo. Adjust brightness and contrast, then jump from a note to its exact slice.</p>
+          <a class="inline" href="demo.html">Explore slices <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure class="preview" id="gallery-1" data-panel>
+        <a class="screen viewer" href="demo.html">
+          <img src="assets/viewer.webp" alt="Rotatable knee model with labels and a list of anatomical layers" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">02 / 03</span> Knee anatomy</p>
+          <h3>3D model</h3>
+          <p>Rotate the knee and hide individual layers. This example uses hand-prepared bone surfaces and schematic soft tissues. A standard import shows a stack of slices.</p>
+          <a class="inline" href="demo.html">Rotate the knee <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+      <figure class="preview" id="gallery-2" data-panel>
+        <a class="screen report" href="Forma-MRI.pdf">
+          <img src="assets/report.webp" alt="Pages of the illustrated knee MRI report, including sample images from the study" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="eyebrow"><span aria-hidden="true">03 / 03</span> Knee anatomy</p>
+          <h3>PDF report</h3>
+          <p>See selected slices and notes on printable pages. The viewer contains a copy of the same PDF, so you can save it even when you’re offline.</p>
+          <a class="inline" href="Forma-MRI.pdf">Open sample PDF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="setup" id="start">
+      <div class="wrap section split">
+        <div>
+          <h2>Run Forma locally</h2>
+          <p>Run the converter on your computer to create index.html and Forma-MRI.pdf. The website hosts the knee example and has no upload form.</p>
+          <a class="inline" href="https://github.com/kosavan/forma-mri#readme">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <div data-switch>
+          <div class="selector" aria-label="Choose how to run Forma" role="tablist" hidden>
+            <button type="button" role="tab" id="tools-tab-0" aria-controls="tools-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9Zm8 0v5m-2.5-2.5h5"/></svg>Codex skill</button>
+            <button type="button" role="tab" id="tools-tab-1" aria-controls="tools-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m8 0h8"/></svg>Python CLI</button>
+          </div>
+          <div class="steps" id="tools-0" data-panel>
+            <h3 class="fallback">Codex skill</h3>
+
+              <section class="step">
+                <h3><span>01</span>Install the skill</h3>
+                <p>Paste this request into Codex. The installer fetches the skill from GitHub.</p>
+                <div class="snippet">
+                  <pre><code>$skill-installer Install Forma MRI from https://github.com/kosavan/forma-mri/tree/main/skills/forma-mri</code></pre>
+                  <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+
+              <section class="step">
+                <h3><span>02</span>Convert a study</h3>
+                <p>In your next message, replace study.zip with the local path to your MRI folder or archive.</p>
+                <div class="snippet">
+                  <pre><code>$forma-mri Use local Python to convert study.zip into an offline HTML viewer and an illustrated PDF in ./private-study. Keep the images and metadata off the network.</code></pre>
+                  <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+          </div>
+          <div class="steps" id="tools-1" data-panel>
+            <h3 class="fallback">Python CLI</h3>
+
+              <section class="step">
+                <h3><span>01</span>Set up the converter</h3>
+                <p>Use Git and Python 3.10 or later in a fresh virtual environment.</p>
+                <div class="snippet cli">
+                  <pre><code>git clone https://github.com/kosavan/forma-mri.git
+python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre>
+                  <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+
+              <section class="step">
+                <h3><span>02</span>Create the viewer and PDF</h3>
+                <p>Use your DICOM folder or ZIP path in place of study.zip. Add <code>--lang ru</code> for Russian output.</p>
+                <div class="snippet cli">
+                  <pre><code>python forma-mri/skills/forma-mri/scripts/forma.py study.zip --out ./private-study</code></pre>
+                  <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button>
+                  <span class="feedback" role="status"></span>
+                </div>
+              </section>
+          </div>
+          <aside class="notice privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><p>The Python converter works locally. AI tools may send prompts and tool output to their providers. For sensitive scans, use the Python command directly and keep both output files private.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div>
+        <details>
+          <summary>Which MRI files can I open? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Use a folder, ZIP or individual DICOM Part 10 file from one study. Forma groups classic, single-frame grayscale MR images by series. For enhanced multi-frame MRI or unsupported compression, request a classic, uncompressed MR export.</p>
+        </details>
+        <details>
+          <summary>Will my scan look like the 3D knee demo? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>By default, Forma displays the slices as a stack. DICOM geometry guides slice order and image proportions when available. The gaps between slices are illustrative. The demo adds manually prepared bone surfaces and schematic soft tissues. Forma does not segment anatomy automatically. See how to <a href="https://github.com/kosavan/forma-mri/blob/main/skills/forma-mri/references/study.md">add reviewed contours, 3D surfaces or slice notes</a>.</p>
+        </details>
+        <details>
+          <summary>Can Forma interpret an MRI or detect an injury? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>No. The PDF brings together selected images and optional notes. The images, labels and models can contain errors. Only a qualified clinician can interpret the original study in your medical context.</p>
+        </details>
+        <details>
+          <summary>Do I need internet access to view the result? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Once the files are generated, open the HTML in a modern browser and the PDF in a reader. Images, fonts and controls are embedded. The interactive 3D scene requires WebGL 2.</p>
+        </details>
+        <details>
+          <summary>Is it safe to share the generated files? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Treat both files as private medical information. Even without DICOM headers, text burned into the images, distinctive anatomy and handwritten notes can identify someone. Check every frame and note before sharing anything.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Back to top"><img alt="" src="favicon.svg" width="38" height="38">Forma <span>MRI</span></a>
+      <a href="https://github.com/kosavan/forma-mri">Source code</a>
+      <a href="Forma-MRI.pdf">Sample PDF</a>
+      <a href="#top" class="inline">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

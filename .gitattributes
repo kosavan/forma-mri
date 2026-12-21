@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.webp binary
+*.jpg binary
+*.pdf binary
+docs/demo.html binary linguist-generated=true
+skills/forma-mri/assets/viewer.js linguist-generated=true -whitespace
+*-OFL.txt -whitespace

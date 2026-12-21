@@ -1,0 +1,18 @@
+# Forma MRI
+
+> A Codex skill and local Python converter for classic single-frame grayscale MR DICOM studies. It produces an offline HTML viewer and an illustrated PDF in English or Russian.
+
+The default 3D view separates slices for readability. Anatomical surfaces require reviewed contours or prepared meshes. The sample knee uses manual bone contours and schematic soft tissues. Forma does not diagnose conditions or provide medical advice. Accuracy is not guaranteed. Consult a radiologist about the original study. Keep medical images and generated files private.
+
+## Documentation
+
+- [English overview and setup](https://kosavan.github.io/forma-mri/)
+- [Описание и установка на русском](https://kosavan.github.io/forma-mri/ru/)
+- [GitHub repository](https://github.com/kosavan/forma-mri)
+- [Codex skill instructions](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/SKILL.md)
+- [Slice notes, contour reconstruction and surface formats](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/references/study.md)
+
+## Optional
+
+- [Interactive knee example](https://kosavan.github.io/forma-mri/demo.html)
+- [Illustrated PDF example](https://kosavan.github.io/forma-mri/Forma-MRI.pdf)
