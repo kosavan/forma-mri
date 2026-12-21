@@ -35,6 +35,25 @@ def verify(folder):
                 matched = base64.b64decode(line.split(b">", 1)[1].split(b"<", 1)[0], validate=True) == pdf
     if not count or expected or not matched:
         raise ValueError("Missing frames or PDF mismatch")
+    review = folder / "review.json"
+    page = folder / "review.html"
+    if review.exists() or page.exists():
+        info = json.loads(review.read_text("utf-8"))
+        points = info["candidates"]
+        if (info["status"] not in ("ok", "unsupported", "unavailable", "no_candidates")
+                or (info["status"] == "ok") != bool(points)
+                or page.read_bytes().count(b"<article>") != len(points)):
+            raise ValueError("Review status or page mismatch")
+        for p in points:
+            for prefix in (["", "paired_"] if "paired_series" in p else [""]):
+                m = data["series"][str(p[prefix + "series"])]
+                if not (1 <= p[prefix+"frame"] <= m["count"] and 0 <= p[prefix+"x"] < m["cols"]
+                        and 0 <= p[prefix+"y"] < m["rows"]):
+                    raise ValueError("Invalid review location")
+            if (abs(p["support_frame"] - p["frame"]) != 1
+                    or not 1 <= p["support_frame"] <= data["series"][str(p["series"])]["count"]
+                    or p["r"] <= 0):
+                raise ValueError("Invalid adjacent frame")
     return len(data["series"]), count
 
 

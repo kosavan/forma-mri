@@ -103,18 +103,24 @@ def write_html(path, data, arrays, pdf):
         out.write(f"<script>{js}</script></body></html>\n")
 
 
-def export(out, data, arrays):
+def export(out, data, arrays, review=None):
     def frame(k, n):
         return display(arrays[str(k)][n - 1], data["series"][str(k)])
 
     out.mkdir(parents=True, exist_ok=True)
     names = (PDF, "index.html")
+    if review is not None:
+        names += ("review.html", "review.json")
     if any((out / name).exists() or (out / name).is_symlink() for name in names):
         raise InvalidStudy("Output already exists. Choose a new --out directory.")
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         tmp = Path(tmp)
         write_pdf(tmp / PDF, data, frame)
         write_html(tmp / "index.html", data, arrays, tmp / PDF)
+        if review is not None:
+            from review_page import render
+            (tmp / "review.json").write_text(json.dumps(review, allow_nan=False, indent=2), encoding="utf-8")
+            render(tmp, review, arrays, data["lang"])
         for name in names:
             (tmp / name).replace(out / name)
 
@@ -129,6 +135,9 @@ def main():
     parser.add_argument("--list", action="store_true", help="List numbered series without exporting")
     parser.add_argument("--series", type=int, nargs="+", help="Include these Forma series numbers")
     parser.add_argument("--notes", type=Path, help="JSON with notes linked to frames")
+    parser.add_argument("--review-knee", choices=["auto", "on", "off"], default="auto",
+                        help="Separate local slice shortlist. Auto uses knee metadata without --notes")
+    parser.add_argument("--side", choices=["R", "L"], help="Confirmed knee side if tags are missing")
     mesh = parser.add_mutually_exclusive_group()
     mesh.add_argument("--surfaces", type=Path, help="Prepared educational surfaces in JSON")
     mesh.add_argument("--contours", type=Path, help="Local polygons on regular slices, see references")
@@ -161,7 +170,15 @@ def main():
                                            ("МРТ" if args.lang == "ru" else "MRI study")),
                 series=series, notes=read_notes(args.notes, series), objects=objects)
     arrays = {k: decode(meta, items) for k, (meta, items) in groups.items()}
-    export(args.out, data, arrays)
+    review = None
+    if args.review_knee != "off" and (args.review_knee == "on" or not args.notes):
+        from knee import select
+        review = select(groups, arrays, args.review_knee, args.side)
+    export(args.out, data, arrays, review)
+    if review is not None:
+        print("Private review.html and review.json:", review["status"], len(review["candidates"]),
+              "review points.", review.get("limitation", ""))
+        print("Cues can miss injuries or flag normal tissue. No clinical findings were added.")
     print("Created index.html and Forma-MRI.pdf. Both contain sensitive medical images.")
     print("Educational only. Accuracy is not guaranteed. Consult a radiologist.")
 

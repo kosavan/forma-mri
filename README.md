@@ -21,6 +21,12 @@ The [knee example](https://kosavan.github.io/forma-mri/demo.html) includes 27 re
 
 **What will my own study look like?** By default, you get a rotatable stack of slices with illustrative spacing, a full slice browser with zoom, brightness and contrast, and a PDF with selected frames. The demo adds manually prepared bone surfaces and schematic soft tissues. To make anatomical layers for a different study, supply [reviewed contours or prepared meshes](skills/forma-mri/references/study.md). Forma does not automatically segment anatomy or detect injuries.
 
+## Review knee MRI without a report
+
+For a recognized single-knee exam without supplied notes, Forma also creates `review.html` and `review.json`. Open the review page to compare marked areas on adjacent slices and matched T1 images when available. The filter uses the images and acquisition metadata. Its markers stay separate from the PDF and any clinician's notes.
+
+Use `--review-knee on` for a confirmed single knee if the scanner omitted the region, or `--review-knee off` to skip this step. The experimental filter can highlight normal anatomy and miss injuries. An empty list cannot rule out injury. Keep all four files private. See [supported sequences and limits](skills/forma-mri/references/knee.md).
+
 ## Install the Codex skill
 
 Paste this into Codex.
