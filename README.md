@@ -6,8 +6,10 @@
 
 Forma MRI is a **Codex skill and a Python command-line tool**. It turns one local MRI DICOM folder or ZIP into an interactive, self-contained HTML viewer and an illustrated PDF. Open either file offline. The HTML includes a copy of the exact PDF, all selected slices, controls and fonts. Choose English or Russian.
 
-> [!IMPORTANT]
-> **For education only. This is not medical advice or a diagnosis. Accuracy is not guaranteed.** Images, models and supplied notes can be incomplete or incorrect. Have a radiologist review the original study. Never use these illustrations to make treatment decisions.
+> [!WARNING]
+> **Always discuss your MRI results with a doctor.** Forma's 3D models, markers and PDFs are for illustration only. **Do not use them as medical records**, to make a diagnosis or to choose treatment. The illustrations can contain errors and miss important findings.
+>
+> Forma is most useful alongside the radiologist's written MRI report. It can help you locate the areas the radiologist describes. A radiologist still needs to review the full original study, even if the automatic filter marks nothing.
 
 ## Try it in your browser
 

@@ -2,7 +2,9 @@
 
 > A Codex skill and local Python converter for classic single-frame grayscale MR DICOM studies. It produces an offline HTML viewer and an illustrated PDF in English or Russian.
 
-The default 3D view separates slices for readability. Anatomical surfaces require reviewed contours or prepared meshes. The sample knee uses manual bone contours and schematic soft tissues. Forma does not diagnose conditions or provide medical advice. Accuracy is not guaranteed. Consult a radiologist about the original study. Keep medical images and generated files private.
+Always discuss MRI results with a doctor. Forma's models, markers and PDFs are for illustration only. Do not use them as medical records or rely on them for diagnosis or treatment. Use them alongside the radiologist's written MRI report to locate the areas described. Even when no slices are flagged, a radiologist needs to review the full original study.
+
+The default 3D view separates slices for readability. Anatomical surfaces require reviewed contours or prepared meshes. The sample knee uses manual bone contours and schematic soft tissues. Keep medical images and generated files private.
 
 ## Documentation
 
