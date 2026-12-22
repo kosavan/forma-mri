@@ -8,6 +8,7 @@ output/
 *.dcm
 *.dicom
 *.zip
+!docs/assets/forma-sample.zip
 *.npy
 *.npz
 *.nii*
@@ -18,4 +19,10 @@ output/
 **/index.html
 !docs/index.html
 !docs/ru/index.html
+!docs/open-dicom-zip/index.html
+!docs/dicom-to-pdf/index.html
+!docs/codex-mri-skill/index.html
+!docs/ru/open-dicom-zip/index.html
+!docs/ru/dicom-to-pdf/index.html
+!docs/ru/codex-mri-skill/index.html
 !skills/forma-mri/viewer/index.html

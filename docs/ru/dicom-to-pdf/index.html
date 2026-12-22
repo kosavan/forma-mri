@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e17">
+  <meta name="referrer" content="no-referrer">
+  <title>Как перевести снимки МРТ из DICOM в PDF с подписями | Forma MRI</title>
+  <meta name="description" content="Создайте PDF со снимками МРТ из DICOM, добавьте метку к нужному срезу и проверьте готовый файл. Пошаговый пример на двух учебных сериях.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/">
+  <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <link rel="sitemap" type="application/xml" href="https://kosavan.github.io/forma-mri/sitemap.xml">
+  <meta property="og:title" content="Как перевести снимки МРТ из DICOM в PDF с подписями | Forma MRI">
+  <meta property="og:description" content="Создайте PDF со снимками МРТ из DICOM, добавьте метку к нужному срезу и проверьте готовый файл. Пошаговый пример на двух учебных сериях.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Forma MRI">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/">
+  <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Forma MRI и учебная модель колена">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как перевести снимки МРТ из DICOM в PDF с подписями | Forma MRI">
+  <meta name="twitter:description" content="Создайте PDF со снимками МРТ из DICOM, добавьте метку к нужному срезу и проверьте готовый файл. Пошаговый пример на двух учебных сериях.">
+  <meta name="twitter:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/#page",
+        "url": "https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/",
+        "name": "Как перевести снимки МРТ из DICOM в PDF с подписями | Forma MRI",
+        "description": "Создайте PDF со снимками МРТ из DICOM, добавьте метку к нужному срезу и проверьте готовый файл. Пошаговый пример на двух учебных сериях.",
+        "inLanguage": "ru",
+        "dateModified": "2026-12-22",
+        "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+        "headline": "Как перевести МРТ из DICOM в PDF",
+        "about": {
+          "@id": "https://kosavan.github.io/forma-mri/#software"
+        },
+        "mainEntityOfPage": "https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Forma MRI",
+            "item": "https://kosavan.github.io/forma-mri/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Как перевести МРТ из DICOM в PDF",
+            "item": "https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../site.js" defer></script>
+</head>
+<body data-copied="Скопировано" data-failure="Выделите и скопируйте текст">
+  <a class="skip" href="#main">К основному содержимому</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="Forma MRI"><img alt="" src="../../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <nav><a href="../">Обзор</a><a href="#guides">Инструкции</a><a href="../#faq">Вопросы</a></nav>
+      <div class="actions">
+        <a class="language" href="../../dicom-to-pdf/" lang="en" hreflang="en" aria-label="English" title="English"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+        <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <div class="intro">
+        <div class="wrap guide-hero">
+          <div>
+            <div class="crumb"><a href="../">Forma MRI</a> <span aria-hidden="true">/</span> <a href="../#guides">Инструкции</a> <span aria-hidden="true">/</span> 02</div>
+            <h1>Как перевести МРТ из DICOM в PDF</h1>
+            <p class="lead">Чтобы сделать PDF со снимками МРТ, укажите папку DICOM или ZIP при запуске Forma. В PDF попадут выбранные кадры. Если нужен конкретный срез, укажите его в файле заметок. Остальные импортированные срезы можно листать в HTML.</p>
+            <div class="cta">
+              <a class="button primary" href="../../assets/forma-sample.zip" download>Скачать учебный ZIP ↓</a>
+              <a class="inline" href="#step-1">К инструкции ↓</a>
+            </div>
+            <p class="legend">45 КБ · 18 учебных изображений · Без данных пациентов</p>
+          </div>
+          <figure class="phantom">
+            <figcaption>T2 <span>Срез <output>5</output> / 9</span></figcaption>
+            <div class="target annotated" role="img" aria-label="Учебная мишень с восемью кругами и четырьмя группами полос"></div>
+            <div class="position">x = 96 &nbsp; y = 96 &nbsp; r = 18 px</div>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap reading">
+        <aside>
+          <div class="toc">
+            <h2>На этой странице</h2>
+            <a href="#step-1"><span>01</span>Выберите срез</a>
+            <a href="#step-2"><span>02</span>Добавьте подпись и круг</a>
+            <a href="#step-3"><span>03</span>Создайте и проверьте PDF</a>
+            <a href="#step-4"><span>04</span>Перед отправкой</a>
+          </div>
+        </aside>
+        <div class="content">
+          <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>Всегда обсуждайте результаты МРТ с врачом.</strong> Модель, метки и PDF служат только для иллюстрации. Их нельзя использовать как медицинские документы. Лучше всего смотреть их вместе с письменным заключением рентгенолога.</p></aside>
+          <section id="step-1">
+            <h2>Выберите срез</h2>
+            <p>Скачайте учебный ZIP и <a href="../open-dicom-zip/#step-2">установите Forma через Python</a>. Выполняйте команды в папке с архивом и папкой <code>forma-mri</code>. Если просмотрщик уже собран, используйте его, чтобы узнать номер нужного среза.</p>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --list --lang ru</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>В примере выберем серию 1 и срез 5. Forma нумерует серии и срезы с единицы. Она упорядочивает срезы по геометрии, когда это возможно. Номер кадра в просмотрщике может отличаться от <code>InstanceNumber</code> в DICOM.</p>
+          </section>
+          <section id="step-2">
+            <h2>Добавьте подпись и круг</h2>
+            <p>Сохраните этот текст в файле <code>notes.json</code> в кодировке UTF-8 рядом с архивом. Параметры относятся только к учебной картинке размером 192 × 192 пикселя.</p>
+            <div class="snippet cli"><pre><code>[
+  {
+    "series": 1, "frame": 5,
+    "title": "Круг",
+    "text": "Центр учебной мишени.",
+    "x": 96, "y": 96, "r": 18
+  }
+]</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Координаты начинаются с нуля в левом верхнем углу. <code>x</code> растёт вправо, <code>y</code> вниз. Радиус <code>r</code> указан в пикселях. Чтобы оставить только подпись, удалите все три поля и запятую после поля <code>text</code>.</p>
+          </section>
+          <section id="step-3">
+            <h2>Создайте и проверьте PDF</h2>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --notes notes.json --out ./sample-pdf --lang ru
+python forma-mri/skills/forma-mri/scripts/verify.py ./sample-pdf</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Откройте <code>sample-pdf/Forma-MRI.pdf</code>. В разделе заметок найдите «Круг» и сравните его с меткой на срезе 5 в <code>sample-pdf/index.html</code>. В просмотрщике можно скачать встроенную копию PDF. Команда проверки сопоставляет файлы побайтно.</p>
+            <p>Чтобы получить обзор без заметок, уберите <code>--notes notes.json</code> и выберите новое имя папки после <code>--out</code>.</p>
+          </section>
+          <section id="step-4">
+            <h2>Перед отправкой</h2>
+            <p>PDF удобен для обсуждения выбранного кадра. Для оценки полного исследования сохраните исходный DICOM и письменное заключение. Проверьте надписи внутри изображений, подписи и названия. Программа не гарантирует анонимность.</p>
+            <p>Если для иллюстрации нужны слова рентгенолога, сохраните их смысл и укажите источник. Добавляйте круг только после проверки, что участок соответствует нужному срезу.</p>
+          </section>
+          <p class="updated">Обновлено <time datetime="2026-12-22">22 декабря 2026</time> · <a href="https://github.com/kosavan/forma-mri/tree/main/skills/forma-mri">Код навыка ↗</a></p>
+        </div>
+      </div>
+    </article>
+    <section class="wrap section guides" id="guides">
+      <div class="section-top">
+        <h2>Другие инструкции</h2>
+        <a class="inline download" href="../../assets/forma-sample.zip" download>Скачать учебный ZIP · 45 KB ↓</a>
+      </div>
+      <div class="guide-list">
+        <a href="../open-dicom-zip/">
+          <span class="guide-index" aria-hidden="true">01 <span>↗</span></span>
+          <h3>Открыть МРТ из ZIP</h3>
+          <p>Проверить серии и количество срезов, даже если у файлов нет расширения.</p>
+        </a>
+        <a href="../codex-mri-skill/">
+          <span class="guide-index" aria-hidden="true">03 <span>↗</span></span>
+          <h3>Запустить навык в Codex</h3>
+          <p>Установить навык, проверить его на примере и понять, что видно в 3D.</p>
+        </a>
+      </div>
+      <p class="sample-note">В учебном ZIP две серии DICOM по 9 срезов. На них геометрические фигуры без данных пациентов. <a href="https://github.com/kosavan/forma-mri/blob/main/tools/make_sample.py">Как создан пример ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <a href="https://github.com/kosavan/forma-mri">Исходный код</a>
+      <a href="../">Обзор</a>
+      <a href="#top" class="inline">Наверх <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

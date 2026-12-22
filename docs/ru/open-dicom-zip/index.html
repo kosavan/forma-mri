@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e17">
+  <meta name="referrer" content="no-referrer">
+  <title>Как открыть МРТ из ZIP или с диска в формате DICOM | Forma MRI</title>
+  <meta name="description" content="Откройте снимки МРТ на компьютере без загрузки на сайт. Как проверить файлы без расширения .dcm, посчитать серии и разобраться, почему пропущены срезы.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kosavan.github.io/forma-mri/ru/open-dicom-zip/">
+  <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/open-dicom-zip/">
+  <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/open-dicom-zip/">
+  <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/open-dicom-zip/">
+  <link rel="sitemap" type="application/xml" href="https://kosavan.github.io/forma-mri/sitemap.xml">
+  <meta property="og:title" content="Как открыть МРТ из ZIP или с диска в формате DICOM | Forma MRI">
+  <meta property="og:description" content="Откройте снимки МРТ на компьютере без загрузки на сайт. Как проверить файлы без расширения .dcm, посчитать серии и разобраться, почему пропущены срезы.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Forma MRI">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://kosavan.github.io/forma-mri/ru/open-dicom-zip/">
+  <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Forma MRI и учебная модель колена">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как открыть МРТ из ZIP или с диска в формате DICOM | Forma MRI">
+  <meta name="twitter:description" content="Откройте снимки МРТ на компьютере без загрузки на сайт. Как проверить файлы без расширения .dcm, посчитать серии и разобраться, почему пропущены срезы.">
+  <meta name="twitter:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kosavan.github.io/forma-mri/ru/open-dicom-zip/#page",
+        "url": "https://kosavan.github.io/forma-mri/ru/open-dicom-zip/",
+        "name": "Как открыть МРТ из ZIP или с диска в формате DICOM | Forma MRI",
+        "description": "Откройте снимки МРТ на компьютере без загрузки на сайт. Как проверить файлы без расширения .dcm, посчитать серии и разобраться, почему пропущены срезы.",
+        "inLanguage": "ru",
+        "dateModified": "2026-12-22",
+        "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+        "headline": "Как открыть МРТ из ZIP или с диска",
+        "about": {
+          "@id": "https://kosavan.github.io/forma-mri/#software"
+        },
+        "mainEntityOfPage": "https://kosavan.github.io/forma-mri/ru/open-dicom-zip/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Forma MRI",
+            "item": "https://kosavan.github.io/forma-mri/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Как открыть МРТ из ZIP или с диска",
+            "item": "https://kosavan.github.io/forma-mri/ru/open-dicom-zip/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../../site.js" defer></script>
+</head>
+<body data-copied="Скопировано" data-failure="Выделите и скопируйте текст">
+  <a class="skip" href="#main">К основному содержимому</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="Forma MRI"><img alt="" src="../../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <nav><a href="../">Обзор</a><a href="#guides">Инструкции</a><a href="../#faq">Вопросы</a></nav>
+      <div class="actions">
+        <a class="language" href="../../open-dicom-zip/" lang="en" hreflang="en" aria-label="English" title="English"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+        <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <div class="intro">
+        <div class="wrap guide-hero">
+          <div>
+            <div class="crumb"><a href="../">Forma MRI</a> <span aria-hidden="true">/</span> <a href="../#guides">Инструкции</a> <span aria-hidden="true">/</span> 01</div>
+            <h1>Как открыть МРТ из ZIP или с диска</h1>
+            <p class="lead">Для просмотра МРТ в Forma укажите путь к архиву ZIP или папке со снимками на компьютере. Распаковывать ZIP и переименовывать файлы без расширения не нужно. После конвертации откройте <code>index.html</code> в браузере.</p>
+            <div class="cta">
+              <a class="button primary" href="../../assets/forma-sample.zip" download>Скачать учебный ZIP ↓</a>
+              <a class="inline" href="#step-1">К инструкции ↓</a>
+            </div>
+            <p class="legend">45 КБ · 18 учебных изображений · Без данных пациентов</p>
+          </div>
+          <figure class="phantom">
+            <figcaption>T2 <span>Срез <output for="slice-id">5</output> / 9</span></figcaption>
+            <div class="target" role="img" aria-label="Учебная мишень с восемью кругами и четырьмя группами полос"></div>
+            <label hidden><span>Листать учебные срезы</span><input id="slice-id" type="range" min="1" max="9" value="5"></label>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap reading">
+        <aside>
+          <div class="toc">
+            <h2>На этой странице</h2>
+            <a href="#step-1"><span>01</span>Что взять с диска</a>
+            <a href="#step-2"><span>02</span>Как проверить состав архива</a>
+            <a href="#step-3"><span>03</span>Как открыть срезы в браузере</a>
+            <a href="#step-4"><span>04</span>Если снимки не открылись</a>
+          </div>
+        </aside>
+        <div class="content">
+          <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>Всегда обсуждайте результаты МРТ с врачом.</strong> Модель, метки и PDF служат только для иллюстрации. Их нельзя использовать как медицинские документы. Лучше всего смотреть их вместе с письменным заключением рентгенолога.</p></aside>
+          <section id="step-1">
+            <h2>Что взять с диска</h2>
+            <p>Скопируйте папку исследования на компьютер целиком, сохранив вложенные папки. Если клиника прислала ZIP, используйте его напрямую. Исполняемый файл с диска запускать не требуется. Один файл <code>DICOMDIR</code> содержит каталог. Для просмотра нужны и сами файлы изображений.</p>
+            <p>Сначала попробуйте учебный ZIP с этой страницы. Сохраните его как <code>forma-sample.zip</code> в отдельную папку и откройте в ней терминал. В архиве намеренно нет расширений <code>.dcm</code>. Программа проверяет содержимое каждого файла.</p>
+          </section>
+          <section id="step-2">
+            <h2>Как проверить состав архива</h2>
+            <p>Установите Git и Python 3.10 или новее. Используйте отдельное виртуальное окружение. При первой установке для загрузки программы и зависимостей потребуется интернет.</p>
+            <div class="snippet cli"><pre><code>git clone https://github.com/kosavan/forma-mri.git
+python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --list --lang ru</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Команда <code>--list</code> перечисляет серии до создания просмотрщика. В учебном архиве должны появиться две строки.</p>
+            <table><thead><tr><th scope="col">№ Forma</th><th scope="col">Серия</th><th scope="col">Плоскость</th><th scope="col">Срезы</th></tr></thead><tbody><tr><td>1</td><td>T2</td><td>Аксиальная</td><td>9</td></tr><tr><td>2</td><td>T1</td><td>Фронтальная</td><td>9</td></tr></tbody></table>
+            <p>В своём исследовании сравните список серий с перечнем клиники. Число файлов в папке может включать служебные документы, копии или другие типы изображений.</p>
+          </section>
+          <section id="step-3">
+            <h2>Как открыть срезы в браузере</h2>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --out ./sample-view --lang ru
+python forma-mri/skills/forma-mri/scripts/verify.py ./sample-view</code></pre>
+              <button type="button" class="copy" aria-label="Копировать" title="Копировать" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Откройте <code>sample-view/index.html</code>. В разделе срезов выберите серию 1 и срез 5. В центре виден светлый круг. Можно менять масштаб и контраст, а в 3D вращать стопку срезов. Для вращения нужен WebGL 2.</p>
+            <p>Для учебного примера проверка должна подтвердить 2 серии, 18 кадров и совпадение PDF. Она проверяет сохранённые кадры. Если серия изначально пропущена при импорте, эту потерю можно заметить при сверке с исходным перечнем.</p>
+          </section>
+          <section id="step-4">
+            <h2>Если снимки не открылись</h2>
+            <p><strong>Нет подходящих файлов.</strong> Проверьте, что внутри есть классические однокадровые снимки МРТ в формате DICOM Part 10. Для Enhanced MR или неподдерживаемого сжатия попросите клинику выгрузить классический DICOM без сжатия.</p>
+            <p><strong>В папке несколько исследований.</strong> Оставьте для одного запуска папку одного исследования. Не удаляйте оригиналы.</p>
+            <p><strong>При повторном запуске папка занята.</strong> Задайте другое имя после <code>--out</code>. Для настоящего МРТ замените имя учебного архива в командах на свой путь в кавычках. Храните результаты в личной папке.</p>
+          </section>
+          <p class="updated">Обновлено <time datetime="2026-12-22">22 декабря 2026</time> · <a href="https://github.com/kosavan/forma-mri/tree/main/skills/forma-mri">Код навыка ↗</a></p>
+        </div>
+      </div>
+    </article>
+    <section class="wrap section guides" id="guides">
+      <div class="section-top">
+        <h2>Другие инструкции</h2>
+        <a class="inline download" href="../../assets/forma-sample.zip" download>Скачать учебный ZIP · 45 KB ↓</a>
+      </div>
+      <div class="guide-list">
+        <a href="../dicom-to-pdf/">
+          <span class="guide-index" aria-hidden="true">02 <span>↗</span></span>
+          <h3>Собрать PDF с подписями</h3>
+          <p>Отметить нужный срез, найти его в просмотрщике и проверить копию PDF.</p>
+        </a>
+        <a href="../codex-mri-skill/">
+          <span class="guide-index" aria-hidden="true">03 <span>↗</span></span>
+          <h3>Запустить навык в Codex</h3>
+          <p>Установить навык, проверить его на примере и понять, что видно в 3D.</p>
+        </a>
+      </div>
+      <p class="sample-note">В учебном ZIP две серии DICOM по 9 срезов. На них геометрические фигуры без данных пациентов. <a href="https://github.com/kosavan/forma-mri/blob/main/tools/make_sample.py">Как создан пример ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
+      <a href="https://github.com/kosavan/forma-mri">Исходный код</a>
+      <a href="../">Обзор</a>
+      <a href="#top" class="inline">Наверх <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

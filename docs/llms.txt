@@ -1,20 +1,35 @@
 # Forma MRI
 
-> A Codex skill and local Python converter for classic single-frame grayscale MR DICOM studies. It produces an offline HTML viewer and an illustrated PDF in English or Russian.
+> Forma MRI is a local Python converter and Codex skill for viewing MRI DICOM files. A folder, ZIP or individual classic MR image becomes an offline HTML viewer and an illustrated PDF. The public website accepts no uploads. The guides are available in English and Russian.
 
-Always discuss MRI results with a doctor. Forma's models, markers and PDFs are for illustration only. Do not use them as medical records or rely on them for diagnosis or treatment. Use them alongside the radiologist's written MRI report to locate the areas described. Even when no slices are flagged, a radiologist needs to review the full original study.
-
-The default 3D view separates slices for readability. Anatomical surfaces require reviewed contours or prepared meshes. The sample knee uses manual bone contours and schematic soft tissues. Keep medical images and generated files private.
+Use Forma for illustration only. Always discuss MRI results with a doctor. The viewer, automatic markers and PDF cannot serve as medical records or establish a diagnosis. Use them alongside the radiologist’s written report. A radiologist needs to review the full original study even if the automatic filter finds nothing.
 
 ## Documentation
 
-- [English overview and setup](https://kosavan.github.io/forma-mri/)
-- [Описание и установка на русском](https://kosavan.github.io/forma-mri/ru/)
-- [GitHub repository](https://github.com/kosavan/forma-mri)
-- [Codex skill instructions](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/SKILL.md)
-- [Slice notes, contour reconstruction and surface formats](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/references/study.md)
+- [Offline DICOM viewer for MRI](https://kosavan.github.io/forma-mri/) — Features, limitations, installation and live example.
+- [How to open an MRI DICOM ZIP](https://kosavan.github.io/forma-mri/open-dicom-zip/) — Check series and slice counts, even when the files have no extension.
+- [How to convert MRI DICOM to PDF](https://kosavan.github.io/forma-mri/dicom-to-pdf/) — Link a note to a slice, find it in the viewer and check the exported PDF.
+- [How to use the Forma MRI skill in Codex](https://kosavan.github.io/forma-mri/codex-mri-skill/) — Install the skill, test it on sample data and see what the 3D view includes.
 
-## Optional
+## Инструкции на русском
 
-- [Interactive knee example](https://kosavan.github.io/forma-mri/demo.html)
-- [Illustrated PDF example](https://kosavan.github.io/forma-mri/Forma-MRI.pdf)
+- [Просмотр МРТ в DICOM](https://kosavan.github.io/forma-mri/ru/) — Возможности, ограничения, установка и пример.
+- [Как открыть МРТ из ZIP или с диска](https://kosavan.github.io/forma-mri/ru/open-dicom-zip/) — Проверить серии и количество срезов, даже если у файлов нет расширения.
+- [Как перевести МРТ из DICOM в PDF](https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/) — Отметить нужный срез, найти его в просмотрщике и проверить копию PDF.
+- [Как открыть МРТ в Codex с навыком Forma MRI](https://kosavan.github.io/forma-mri/ru/codex-mri-skill/) — Установить навык, проверить его на примере и понять, что видно в 3D.
+
+## Scope and limits
+
+- Supported input is classic single-frame grayscale MR Image Storage in DICOM Part 10 format. Use a single study per run. Enhanced MR, CT, screenshots and some compressed transfers are unsupported.
+- The HTML contains all selected frames. The PDF contains a selection. The default 3D view separates slices for readability. Anatomical surfaces require reviewed contours or prepared meshes.
+- Without supplied notes, the experimental filter can select slices for review in a recognized single-knee study. review.html and review.json are separate from clinician observations. The filter can miss injuries or highlight healthy tissue.
+- Run the Python converter directly to keep processing local. AI clients may transmit prompts and tool output. Keep original studies and patient-derived output private.
+
+## Source and reproducible example
+
+- [GitHub repository](https://github.com/kosavan/forma-mri) — installation, requirements and tests.
+- [Codex skill](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/SKILL.md) — local commands and privacy instructions.
+- [Study inputs](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/references/study.md) — notes, contours and meshes.
+- [Knee MRI slice selection](https://raw.githubusercontent.com/kosavan/forma-mri/main/skills/forma-mri/references/knee.md) — supported sequences and limitations.
+- [Synthetic sample generator](https://github.com/kosavan/forma-mri/blob/main/tools/make_sample.py) — source for the patient-free test ZIP of two series and 18 frames.
+- [XML sitemap](https://kosavan.github.io/forma-mri/sitemap.xml) — canonical English and Russian pages.

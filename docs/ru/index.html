@@ -6,23 +6,29 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0e17">
   <meta name="referrer" content="no-referrer">
-  <title>Forma MRI — 3D-просмотр МРТ в DICOM и отчёт PDF для Codex</title>
-  <meta name="description" content="Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.">
+  <title>Просмотр МРТ в DICOM и экспорт в PDF без интернета | Forma MRI</title>
+  <meta name="description" content="Как открыть МРТ из ZIP или папки DICOM на компьютере, посмотреть срезы в 3D и сделать PDF. Запуск через Python или Codex. Есть учебный архив без данных пациентов.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://kosavan.github.io/forma-mri/ru/">
   <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/">
   <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/">
   <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/">
-  <meta property="og:title" content="Forma MRI — 3D-просмотр МРТ в DICOM и отчёт PDF для Codex">
-  <meta property="og:description" content="Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.">
+  <link rel="sitemap" type="application/xml" href="https://kosavan.github.io/forma-mri/sitemap.xml">
+  <meta property="og:title" content="Просмотр МРТ в DICOM и экспорт в PDF без интернета | Forma MRI">
+  <meta property="og:description" content="Как открыть МРТ из ZIP или папки DICOM на компьютере, посмотреть срезы в 3D и сделать PDF. Запуск через Python или Codex. Есть учебный архив без данных пациентов.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Forma MRI">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://kosavan.github.io/forma-mri/ru/">
   <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Forma MRI — Учебная 3D-модель колена с костями и мягкими тканями">
+  <meta property="og:image:alt" content="Forma MRI и учебная модель колена">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Просмотр МРТ в DICOM и экспорт в PDF без интернета | Forma MRI">
+  <meta name="twitter:description" content="Как открыть МРТ из ZIP или папки DICOM на компьютере, посмотреть срезы в 3D и сделать PDF. Запуск через Python или Codex. Есть учебный архив без данных пациентов.">
+  <meta name="twitter:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,25 +36,58 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "Forma MRI",
-    "url": "https://kosavan.github.io/forma-mri/ru/",
-    "description": "Как открыть МРТ из папки DICOM или ZIP в браузере и создать PDF со снимками. Локальная сборка через скилл Codex или Python. Интерактивный пример МРТ колена.",
-    "inLanguage": "ru",
-    "codeRepository": "https://github.com/kosavan/forma-mri",
-    "programmingLanguage": [
-      "Python",
-      "JavaScript"
-    ],
-    "runtimePlatform": "Python 3.10+",
-    "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
-    "keywords": [
-      "MRI",
-      "DICOM",
-      "Codex",
-      "3D",
-      "PDF",
-      "WebGL"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://kosavan.github.io/forma-mri/ru/#page",
+        "url": "https://kosavan.github.io/forma-mri/ru/",
+        "name": "Просмотр МРТ в DICOM и экспорт в PDF без интернета | Forma MRI",
+        "description": "Как открыть МРТ из ZIP или папки DICOM на компьютере, посмотреть срезы в 3D и сделать PDF. Запуск через Python или Codex. Есть учебный архив без данных пациентов.",
+        "inLanguage": "ru",
+        "dateModified": "2026-12-22",
+        "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+        "mainEntity": {
+          "@id": "https://kosavan.github.io/forma-mri/#software"
+        },
+        "hasPart": [
+          {
+            "@type": "TechArticle",
+            "url": "https://kosavan.github.io/forma-mri/ru/open-dicom-zip/",
+            "headline": "Как открыть МРТ из ZIP или с диска",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "TechArticle",
+            "url": "https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/",
+            "headline": "Как перевести МРТ из DICOM в PDF",
+            "inLanguage": "ru"
+          },
+          {
+            "@type": "TechArticle",
+            "url": "https://kosavan.github.io/forma-mri/ru/codex-mri-skill/",
+            "headline": "Как открыть МРТ в Codex с навыком Forma MRI",
+            "inLanguage": "ru"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://kosavan.github.io/forma-mri/#software",
+        "name": "Forma MRI",
+        "url": "https://kosavan.github.io/forma-mri/",
+        "description": "Как открыть МРТ из ZIP или папки DICOM на компьютере, посмотреть срезы в 3D и сделать PDF. Запуск через Python или Codex. Есть учебный архив без данных пациентов.",
+        "codeRepository": "https://github.com/kosavan/forma-mri",
+        "programmingLanguage": [
+          "Python",
+          "JavaScript"
+        ],
+        "runtimePlatform": "Python 3.10+",
+        "inLanguage": [
+          "en",
+          "ru"
+        ],
+        "image": "https://kosavan.github.io/forma-mri/assets/social.jpg"
+      }
     ]
   }
   </script>
@@ -59,7 +98,7 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
-      <nav><a href="#preview">Пример</a><a href="#start">Установка</a><a href="#faq">Вопросы</a></nav>
+      <nav><a href="#preview">Пример</a><a href="#start">Установка</a><a href="#guides">Инструкции</a><a href="#faq">Вопросы</a></nav>
       <div class="actions">
         <a class="language" href="../" lang="en" hreflang="en" aria-label="English" title="English"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
         <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -70,13 +109,14 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Просмотр DICOM без интернета</p>
-          <h1>Ваше МРТ<br><span>в деталях</span></h1>
-          <p class="lead">Соберите из папки DICOM или ZIP-архива интерактивный 3D-просмотрщик и PDF со снимками. Forma работает на вашем компьютере через Codex или Python.</p>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Автономный просмотрщик</p>
+          <h1>Снимки МРТ<br> <span>в DICOM</span></h1>
+          <p class="lead">Откройте ZIP или папку со снимками на компьютере. Forma MRI создаст 3D-просмотрщик и PDF с подписями. Для запуска используйте Python или навык Codex.</p>
           <div class="cta">
             <a class="button primary" href="../demo.html">Открыть демо <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             <a class="button" href="../Forma-MRI.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg> Пример PDF</a>
           </div>
+          <a class="inline quick-guide" href="open-dicom-zip/">Как открыть свои снимки →</a>
           <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>Всегда обсуждайте результаты МРТ с врачом.</strong> Модель, метки и PDF служат только для иллюстрации. Их нельзя использовать как медицинские документы. Лучше всего смотреть их вместе с письменным заключением рентгенолога.</p></aside>
         </div>
         <figure class="specimen">
@@ -88,7 +128,7 @@
               <circle cx="300" cy="300" r="147" stroke-dasharray="4 7"/>
               <path d="M25 300h16m-8-8v16m526-8h16m-8-8v16M300 25v16m-8-8h16m-8 526v16m-8-8h16" stroke="#ada9f9"/>
             </svg>
-            <img class="knee" src="../assets/knee.webp" alt="Учебная 3D-модель колена с костями и мягкими тканями" fetchpriority="high">
+            <img class="knee" width="875" height="1300" src="../assets/knee.webp" alt="Учебная 3D-модель колена с костями и мягкими тканями" fetchpriority="high">
             <span class="pointer upper" aria-hidden="true">Бедренная кость</span>
             <span class="pointer lower" aria-hidden="true">Большеберцовая кость</span>
           </a>
@@ -130,7 +170,7 @@
       </figure>
       <figure class="preview" id="gallery-2" data-panel>
         <a class="screen report" href="../Forma-MRI.pdf">
-          <img src="../assets/report.webp" alt="Страницы иллюстрированного отчёта со снимками из разных серий МРТ колена" loading="lazy">
+          <img src="../assets/report.webp" alt="Страницы иллюстрированного отчёта со снимками из разных серий МРТ колена" width="1748" height="826" loading="lazy">
         </a>
         <figcaption>
           <p class="eyebrow"><span aria-hidden="true">03 / 03</span> Коленный сустав</p>
@@ -200,9 +240,34 @@ python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre
                 </div>
               </section>
           </div>
-          <aside class="notice privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><p>Конвертер на Python работает локально. Сервисы ИИ могут передавать запросы и вывод инструментов своим провайдерам. Для конфиденциальных исследований запускайте Python напрямую и храните оба файла в закрытой папке.</p></aside>
+          <aside class="notice privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><p>Конвертер на Python работает локально. Сервисы ИИ могут передавать запросы и вывод инструментов своим провайдерам. Для конфиденциальных исследований запускайте Python напрямую и храните все результаты в закрытой папке.</p></aside>
         </div>
       </div>
+    </section>
+
+    <section class="wrap section guides" id="guides">
+      <div class="section-top">
+        <h2>С чего начать</h2>
+        <a class="inline download" href="../assets/forma-sample.zip" download>Скачать учебный ZIP · 45 KB ↓</a>
+      </div>
+      <div class="guide-list">
+        <a href="open-dicom-zip/">
+          <span class="guide-index" aria-hidden="true">01 <span>↗</span></span>
+          <h3>Открыть МРТ из ZIP</h3>
+          <p>Проверить серии и количество срезов, даже если у файлов нет расширения.</p>
+        </a>
+        <a href="dicom-to-pdf/">
+          <span class="guide-index" aria-hidden="true">02 <span>↗</span></span>
+          <h3>Собрать PDF с подписями</h3>
+          <p>Отметить нужный срез, найти его в просмотрщике и проверить копию PDF.</p>
+        </a>
+        <a href="codex-mri-skill/">
+          <span class="guide-index" aria-hidden="true">03 <span>↗</span></span>
+          <h3>Запустить навык в Codex</h3>
+          <p>Установить навык, проверить его на примере и понять, что видно в 3D.</p>
+        </a>
+      </div>
+      <p class="sample-note">В учебном ZIP две серии DICOM по 9 срезов. На них геометрические фигуры без данных пациентов. <a href="https://github.com/kosavan/forma-mri/blob/main/tools/make_sample.py">Как создан пример ↗</a></p>
     </section>
 
     <section class="wrap section split" id="faq">
@@ -213,8 +278,12 @@ python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre
           <p>Укажите папку, ZIP или отдельный файл DICOM Part 10 одного исследования. Forma группирует однокадровые снимки МРТ в оттенках серого по сериям. Для многокадровых файлов Enhanced MR или неподдерживаемого сжатия запросите в клинике классические однокадровые файлы МРТ без сжатия.</p>
         </details>
         <details>
-          <summary>Моё исследование будет выглядеть как модель колена? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <summary>Как получить 3D-модель из МРТ? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
           <p>По умолчанию Forma показывает стопку срезов. Данные о геометрии из DICOM помогают определить порядок срезов и пропорции снимков. Расстояния между срезами на 3D-схеме условны. В примере поверхности костей размечены вручную, а мягкие ткани показаны схематично. Автоматической сегментации нет. В инструкции описано, <a href="https://github.com/kosavan/forma-mri/blob/main/skills/forma-mri/references/study.md">как добавить проверенные контуры, 3D-поверхности или заметки к срезам</a>.</p>
+        </details>
+        <details>
+          <summary>Что делает автоматический отбор срезов колена? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <p>Для МРТ одного колена без добавленных заметок Forma может создать <code>review.html</code> и <code>review.json</code>. В них собраны участки для проверки на соседних срезах и, когда возможно, на сопоставленных сериях T1. Метки хранятся отдельно от PDF. <a href="codex-mri-skill/#step-3">Как работает отбор и что он может пропустить</a>.</p>
         </details>
         <details>
           <summary>Может ли Forma расшифровать МРТ или найти травму? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
@@ -226,7 +295,7 @@ python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre
         </details>
         <details>
           <summary>Можно ли пересылать готовые файлы? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary>
-          <p>Оба файла содержат медицинскую информацию. Даже без заголовков DICOM человека могут выдать надписи на снимках, особенности анатомии и текст заметок. Перед отправкой проверьте каждый кадр и все заметки.</p>
+          <p>Файлы с вашими снимками содержат медицинскую информацию. Даже без заголовков DICOM человека могут выдать надписи на снимках, особенности анатомии и текст заметок. Перед отправкой проверьте каждый кадр и все заметки.</p>
         </details>
       </div>
     </section>
@@ -237,6 +306,7 @@ python -m pip install -r forma-mri/skills/forma-mri/requirements.txt</code></pre
       <a class="brand" href="#top" aria-label="К началу страницы"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>МРТ</span></a>
       <a href="https://github.com/kosavan/forma-mri">Исходный код</a>
       <a href="../Forma-MRI.pdf">Пример PDF</a>
+      <a href="../sitemap.xml">Карта сайта</a>
       <a href="#top" class="inline">Наверх <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
     </div>
   </footer>

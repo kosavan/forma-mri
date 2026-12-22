@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0e17">
+  <meta name="referrer" content="no-referrer">
+  <title>Convert MRI DICOM to PDF with labeled slices | Forma MRI</title>
+  <meta name="description" content="Make an illustrated PDF from MRI DICOM files, add a note to one slice and verify the exported copy. Follow an example with two synthetic series.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <link rel="alternate" hreflang="en" href="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <link rel="alternate" hreflang="ru" href="https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <link rel="sitemap" type="application/xml" href="https://kosavan.github.io/forma-mri/sitemap.xml">
+  <meta property="og:title" content="Convert MRI DICOM to PDF with labeled slices | Forma MRI">
+  <meta property="og:description" content="Make an illustrated PDF from MRI DICOM files, add a note to one slice and verify the exported copy. Follow an example with two synthetic series.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Forma MRI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:url" content="https://kosavan.github.io/forma-mri/dicom-to-pdf/">
+  <meta property="og:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Forma MRI and an illustrative knee model">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert MRI DICOM to PDF with labeled slices | Forma MRI">
+  <meta name="twitter:description" content="Make an illustrated PDF from MRI DICOM files, add a note to one slice and verify the exported copy. Follow an example with two synthetic series.">
+  <meta name="twitter:image" content="https://kosavan.github.io/forma-mri/assets/social.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/Onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://kosavan.github.io/forma-mri/dicom-to-pdf/#page",
+        "url": "https://kosavan.github.io/forma-mri/dicom-to-pdf/",
+        "name": "Convert MRI DICOM to PDF with labeled slices | Forma MRI",
+        "description": "Make an illustrated PDF from MRI DICOM files, add a note to one slice and verify the exported copy. Follow an example with two synthetic series.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-22",
+        "image": "https://kosavan.github.io/forma-mri/assets/social.jpg",
+        "headline": "How to convert MRI DICOM to PDF",
+        "about": {
+          "@id": "https://kosavan.github.io/forma-mri/#software"
+        },
+        "mainEntityOfPage": "https://kosavan.github.io/forma-mri/dicom-to-pdf/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Forma MRI",
+            "item": "https://kosavan.github.io/forma-mri/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How to convert MRI DICOM to PDF",
+            "item": "https://kosavan.github.io/forma-mri/dicom-to-pdf/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="../site.js" defer></script>
+</head>
+<body data-copied="Copied" data-failure="Select and copy the text">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="Forma MRI"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>MRI</span></a>
+      <nav><a href="../">Overview</a><a href="#guides">Guides</a><a href="../#faq">FAQ</a></nav>
+      <div class="actions">
+        <a class="language" href="../ru/dicom-to-pdf/" lang="ru" hreflang="ru" aria-label="Русский" title="Русский"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+        <a class="button small" href="https://github.com/kosavan/forma-mri">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article>
+      <div class="intro">
+        <div class="wrap guide-hero">
+          <div>
+            <div class="crumb"><a href="../">Forma MRI</a> <span aria-hidden="true">/</span> <a href="../#guides">Guides</a> <span aria-hidden="true">/</span> 02</div>
+            <h1>How to convert MRI DICOM to PDF</h1>
+            <p class="lead">Run Forma on a DICOM folder or ZIP to get a PDF of selected MRI images. To include a particular slice, reference it in a notes file. The accompanying HTML viewer lets you scroll through every imported frame.</p>
+            <div class="cta">
+              <a class="button primary" href="../assets/forma-sample.zip" download>Download sample ZIP ↓</a>
+              <a class="inline" href="#step-1">Instructions ↓</a>
+            </div>
+            <p class="legend">45 KB · 18 synthetic images · No patient data</p>
+          </div>
+          <figure class="phantom">
+            <figcaption>T2 <span>Slice <output>5</output> / 9</span></figcaption>
+            <div class="target annotated" role="img" aria-label="Synthetic circular test pattern with eight inserts and four sets of bars"></div>
+            <div class="position">x = 96 &nbsp; y = 96 &nbsp; r = 18 px</div>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap reading">
+        <aside>
+          <div class="toc">
+            <h2>On this page</h2>
+            <a href="#step-1"><span>01</span>Choose a frame</a>
+            <a href="#step-2"><span>02</span>Add a caption and a circle</a>
+            <a href="#step-3"><span>03</span>Generate and check the PDF</a>
+            <a href="#step-4"><span>04</span>Before sharing</a>
+          </div>
+        </aside>
+        <div class="content">
+          <aside class="notice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg><p><strong>Always discuss your MRI results with a doctor.</strong> Models, markers and PDFs are for illustration only. Do not use them as medical records. They are most useful alongside the radiologist's written MRI report.</p></aside>
+          <section id="step-1">
+            <h2>Choose a frame</h2>
+            <p>Download the sample ZIP and <a href="../open-dicom-zip/#step-2">install Forma with Python</a>. Run these commands from the folder containing the archive and the <code>forma-mri</code> directory. If you have already made a viewer, use it to identify the slice number.</p>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --list</code></pre>
+              <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Use series 1, slice 5 in this example. Forma counts series and frames from one and orders slices by geometry when available. Viewer numbers can differ from the DICOM <code>InstanceNumber</code>.</p>
+          </section>
+          <section id="step-2">
+            <h2>Add a caption and a circle</h2>
+            <p>Save the following as <code>notes.json</code> in UTF-8 next to the ZIP. These coordinates refer only to the 192 × 192 pixel sample image.</p>
+            <div class="snippet cli"><pre><code>[
+  {
+    "series": 1, "frame": 5,
+    "title": "Circle",
+    "text": "Centre of the synthetic target.",
+    "x": 96, "y": 96, "r": 18
+  }
+]</code></pre>
+              <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>The top left pixel is (0, 0). The <code>x</code> coordinate increases to the right, <code>y</code> downwards. The radius <code>r</code> is in pixels. To keep just the caption, remove all three coordinate fields and the comma after the <code>text</code> field.</p>
+          </section>
+          <section id="step-3">
+            <h2>Generate and check the PDF</h2>
+            <div class="snippet cli"><pre><code>python forma-mri/skills/forma-mri/scripts/forma.py forma-sample.zip --notes notes.json --out ./sample-pdf
+python forma-mri/skills/forma-mri/scripts/verify.py ./sample-pdf</code></pre>
+              <button type="button" class="copy" aria-label="Copy" title="Copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16V5a1 1 0 0 1 1-1h10"/></svg></button><span class="feedback" role="status"></span></div>
+            <p>Open <code>sample-pdf/Forma-MRI.pdf</code>. Find “Circle” under notes and compare the marker with slice 5 in <code>sample-pdf/index.html</code>. You can also download the embedded PDF from the viewer. The verification command checks that the two copies are byte-for-byte identical.</p>
+            <p>For an overview without notes, omit <code>--notes notes.json</code> and choose a new output directory after <code>--out</code>.</p>
+          </section>
+          <section id="step-4">
+            <h2>Before sharing</h2>
+            <p>The PDF helps you discuss a particular frame. Keep the original DICOM study and the radiologist’s report for clinical review. Inspect visible text inside images, captions and titles before sharing. Anonymity is not guaranteed.</p>
+            <p>When illustrating the radiologist’s wording, preserve the original meaning and attribute the observation. Only place a circle after verifying the slice and location.</p>
+          </section>
+          <p class="updated">Updated <time datetime="2026-12-22">22 December 2026</time> · <a href="https://github.com/kosavan/forma-mri/tree/main/skills/forma-mri">Skill source ↗</a></p>
+        </div>
+      </div>
+    </article>
+    <section class="wrap section guides" id="guides">
+      <div class="section-top">
+        <h2>Related guides</h2>
+        <a class="inline download" href="../assets/forma-sample.zip" download>Download sample ZIP · 45 KB ↓</a>
+      </div>
+      <div class="guide-list">
+        <a href="../open-dicom-zip/">
+          <span class="guide-index" aria-hidden="true">01 <span>↗</span></span>
+          <h3>Open scans from a ZIP</h3>
+          <p>Check series and slice counts, even when the files have no extension.</p>
+        </a>
+        <a href="../codex-mri-skill/">
+          <span class="guide-index" aria-hidden="true">03 <span>↗</span></span>
+          <h3>Try the Codex skill</h3>
+          <p>Install the skill, test it on sample data and see what the 3D view includes.</p>
+        </a>
+      </div>
+      <p class="sample-note">The sample contains two DICOM series of nine slices each, made from geometric shapes without patient data. <a href="https://github.com/kosavan/forma-mri/blob/main/tools/make_sample.py">How the sample was made ↗</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Back to top"><img alt="" src="../favicon.svg" width="38" height="38">Forma <span>MRI</span></a>
+      <a href="https://github.com/kosavan/forma-mri">Source code</a>
+      <a href="../">Overview</a>
+      <a href="#top" class="inline">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

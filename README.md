@@ -23,6 +23,14 @@ The [knee example](https://kosavan.github.io/forma-mri/demo.html) includes 27 re
 
 **What will my own study look like?** By default, you get a rotatable stack of slices with illustrative spacing, a full slice browser with zoom, brightness and contrast, and a PDF with selected frames. The demo adds manually prepared bone surfaces and schematic soft tissues. To make anatomical layers for a different study, supply [reviewed contours or prepared meshes](skills/forma-mri/references/study.md). Forma does not automatically segment anatomy or detect injuries.
 
+## Practical guides
+
+- [How to open an MRI DICOM ZIP](https://kosavan.github.io/forma-mri/open-dicom-zip/)
+- [How to convert MRI DICOM to PDF](https://kosavan.github.io/forma-mri/dicom-to-pdf/)
+- [How to use the Forma MRI skill in Codex](https://kosavan.github.io/forma-mri/codex-mri-skill/)
+
+[Download the synthetic DICOM ZIP](https://kosavan.github.io/forma-mri/assets/forma-sample.zip). It contains two series of nine geometric test images without patient data. To check a marker, open series 1, slice 5 and compare the center circle with the [annotation example](https://kosavan.github.io/forma-mri/dicom-to-pdf/#step-2).
+
 ## Review knee MRI without a report
 
 For a recognized single-knee exam without supplied notes, Forma also creates `review.html` and `review.json`. Open the review page to compare marked areas on adjacent slices and matched T1 images when available. The filter uses the images and acquisition metadata. Its markers stay separate from the PDF and any clinician's notes.

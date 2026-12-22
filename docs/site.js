@@ -1,4 +1,17 @@
 // The complete examples and instructions remain visible without JavaScript.
+const slider = document.querySelector('#slice-id')
+if (slider) {
+  const plate = slider.closest('.phantom')
+  const renderSample = () => {
+    const index = slider.valueAsNumber - 1
+    plate.querySelector('.target').style.backgroundPositionX = (index / 8 * 100) + '%'
+    plate.querySelector('output').value = slider.value
+  }
+  slider.addEventListener('input', renderSample)
+  slider.closest('label').hidden = false
+  renderSample()
+}
+
 for (const group of document.querySelectorAll('[data-switch]')) {
   const selector = group.querySelector('[role="tablist"]')
   const tabs = Array.from(selector.querySelectorAll('[role="tab"]'))

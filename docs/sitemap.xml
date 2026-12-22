@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kosavan.github.io/forma-mri/</loc></url>
-  <url><loc>https://kosavan.github.io/forma-mri/ru/</loc></url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/ru/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/open-dicom-zip/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/ru/open-dicom-zip/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/dicom-to-pdf/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/ru/dicom-to-pdf/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/codex-mri-skill/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kosavan.github.io/forma-mri/ru/codex-mri-skill/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
 </urlset>
